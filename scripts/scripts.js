@@ -610,75 +610,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    /* ========================================
-       EMAILJS
-    ======================================== */
-
-    emailjs.init(
-        "xbc8ufv16EA0Nux4k"
-    );
-    // Inicializa o EmailJS com a chave pública.
-
-    formulario.addEventListener(
-        "submit",
-        function (event) {
-
-            event.preventDefault();
-            // Impede o recarregamento da página.
-
-            const nome =
-                document.getElementById(
-                    "nome"
-                ).value;
-
-            const email =
-                document.getElementById(
-                    "email"
-                ).value;
-
-            const mensagem =
-                document.getElementById(
-                    "mensagem"
-                ).value;
-            // Captura os valores digitados no formulário.
-
-            emailjs.send(
-                "service_1afdh9r",
-                "template_ywirwno",
-                {
-                    nome: nome,
-                    email: email,
-                    mensagem: mensagem
-                }
-            )
-            // Envia os dados usando EmailJS.
-
-                .then(function () {
-
-                    alert(
-                        "Mensagem enviada com sucesso!"
-                    );
-                    // Mensagem de sucesso.
-
-                    formulario.reset();
-                    // Limpa o formulário.
-
-                })
-
-                .catch(function (error) {
-
-                    alert(
-                        "Erro ao enviar mensagem."
-                    );
-                    // Mensagem de erro.
-
-                    console.log(error);
-                    // Mostra erro no console.
-
-                });
-
-        }
-    );
+    
 
     /* ========================================
        INICIAR
